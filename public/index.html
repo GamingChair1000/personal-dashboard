@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Dashboard | Project 4</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dashboard_project.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">WEB DEVELOPMENT • PROJECT 4</p>
+        <h1 id="appTitle">My Personal Dashboard</h1>
+        <p>Keep track of tasks and explore users from a public API.</p>
+      </div>
+      <span class="date" id="todayDate"></span>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="tasksHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="tasksHeading">My Tasks</h2>
+            <p>Tasks are saved on the Express server through <code>/api/items</code>.</p>
+          </div>
+          <span id="taskCount" class="count">0 tasks</span>
+        </div>
+        <form id="taskForm" class="task-form">
+          <label for="taskInput" class="sr-only">New task</label>
+          <input id="taskInput" placeholder="Enter a task..." maxlength="100" required>
+          <button type="submit">Add Task</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+        <p id="taskStatus" class="hint" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="usersHeading">
+        <div class="section-heading">
+          <div>
+            <h2 id="usersHeading">Fetched User Data</h2>
+            <p>Users are loaded through the Express endpoint <code>/api/users</code>, which reads JSONPlaceholder.</p>
+          </div>
+          <span id="userCount" class="count">0 users</span>
+        </div>
+        <div class="toolbar">
+          <button id="loadUsersBtn" type="button">View All Users</button>
+          <button id="reloadBtn" type="button" class="secondary">Reload Data</button>
+          <button id="clearBtn" type="button" class="secondary">Clear Data</button>
+          <label for="searchInput" class="sr-only">Search users</label>
+          <input id="searchInput" type="search" placeholder="Search by name or city" aria-label="Search users">
+        </div>
+        <p id="apiStatus" class="message" role="status" aria-live="polite">Click “View All Users” to get started.</p>
+        <div id="usersGrid" class="users-grid"></div>
+      </section>
+    </main>
+    <footer id="footerText">Project 4 • Express.js back-end, fetch(), and cloud deployment</footer>
+  </div>
+</body>
+</html>
